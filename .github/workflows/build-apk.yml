@@ -31,6 +31,14 @@ jobs:
           name: corre-zeca-apk
           path: app/build/outputs/apk/debug/app-debug.apk
 
+      - name: Publicar na página de Releases (link de download fixo)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk /tmp/CorreZeca.apk
+          gh release delete apk-mais-recente --cleanup-tag -y || true
+          gh release create apk-mais-recente /tmp/CorreZeca.apk --target "${{ github.sha }}" --title "Corre, Zeca! - APK mais recente" --notes "Baixe CorreZeca.apk no celular Android e toque para instalar. Se aparecer aviso de fonte desconhecida, permita a instalacao para o navegador ou gerenciador de arquivos usado."
+
       - name: Publicar APK na pasta apk-download
         run: |
           cp app/build/outputs/apk/debug/app-debug.apk /tmp/CorreZeca.apk

@@ -581,7 +581,7 @@ function startEnding() {
 }
 
 /* ---------- Entrada ---------- */
-var map = { ArrowLeft: 'L', a: 'L', A: 'L', ArrowRight: 'R', d: 'R', D: 'R', ArrowUp: 'J', w: 'J', W: 'J', ' ': 'J', Shift: 'B', z: 'B', Z: 'B', b: 'T', B: 'T', x: 'X', X: 'X' };
+var map = { ArrowLeft: 'L', ArrowRight: 'R', ArrowUp: 'J', w: 'J', W: 'J', ' ': 'J', b: 'J', B: 'J', a: 'X', A: 'X', x: 'X', X: 'X', y: 'T', Y: 'T', v: 'T', V: 'T', Shift: 'B', z: 'B', Z: 'B' };
 window.addEventListener('keydown', function (e) {
   if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') { togglePause(); return; }
   if (e.key === 'm' || e.key === 'M') { setMuted(!muted); return; }
@@ -626,7 +626,7 @@ function pauseScreen(saved) {
   more(muted ? 'Ligar som' : 'Desligar som', function () { setMuted(!muted); pauseScreen(saved); });
   more('Menu principal', function () { overlay.hidden = true; menu(); });
   var ctl = document.createElement('p'); ctl.className = 'small';
-  ctl.textContent = 'Setas/A D andar · Espaço pular · Shift correr · X dash · B arremessar legume · P pausa';
+  ctl.textContent = 'Setas andar · B, Espaço ou ↑ pular · A ou X dash · Y legume · Shift correr · P pausa';
   overlay.appendChild(ctl);
 }
 function togglePause() {
